@@ -1,5 +1,5 @@
 from sqlalchemy.orm import relationship
-from app.database import Base
+from server.app.db.database import Base
 from sqlalchemy import Column, Integer, String, Table, ForeignKey
 
 
@@ -43,7 +43,16 @@ class Tweets(Base):
     __tablename__ = 'tweets'
     id = Column(Integer, primary_key=True)
     content = Column(String)
-    attachments =  Column(String)
     author_id = Column(ForeignKey('users.id'), nullable=False, index=True)
     author = relationship('User', back_populates='tweets')
     likes = relationship('User', secondary=integration_likes, back_populates='user_likes')
+    attachments = relationship('Media', back_populates='tweet')
+
+
+class Media(Base):
+    __tablename__ = 'media'
+    id = Column(Integer, primary_key=True)
+    path = Column(String, nullable=False)
+    tweet_id = Column(ForeignKey('tweets.id'))
+
+    tweet = relationship('Tweets', back_populates='attachments')
