@@ -52,7 +52,7 @@ async def delete_tweets(tweet_id: int, api_key: Annotated[str, Header()] = "test
         raise HTTPException(status_code=404, detail="No such tweet")
 
     if user.id == tweet.author_id:
-        await session.execute(delete(Tweets).where(Tweets.id == id, Tweets.author_id == user.id))
+        await session.execute(delete(Tweets).where(Tweets.id == tweet_id, Tweets.author_id == user.id))
         await session.commit()
     else:
         raise HTTPException(status_code=400, detail="Cannot delete another user's tweet.")
